@@ -519,10 +519,10 @@
   </div>
 
   <!-- MATERIAL IMAGE ZOOM LIGHTBOX -->
-  <div id="material-image-zoom" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/90 backdrop-blur-sm p-3 sm:p-8" onclick="closeMaterialImageZoom()">
+  <div id="material-image-zoom" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/90 backdrop-blur-sm p-2 sm:p-8" style="height:100vh;height:100dvh;touch-action:manipulation;" onclick="closeMaterialImageZoom()">
     <button type="button" onclick="closeMaterialImageZoom(); event.stopPropagation();" class="absolute top-4 right-4 z-10 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white text-2xl flex items-center justify-center" aria-label="ปิดรูป">×</button>
-    <div class="max-w-[96vw] max-h-[90vh] flex flex-col items-center gap-3" onclick="event.stopPropagation()">
-      <img id="material-image-zoom-src" src="" alt="รูปวัสดุขยาย" class="max-w-full max-h-[82vh] object-contain rounded-xl shadow-2xl" />
+    <div class="w-full max-w-[96vw] max-h-full flex flex-col items-center gap-2 sm:gap-3" onclick="event.stopPropagation()">
+      <img id="material-image-zoom-src" src="" alt="รูปวัสดุขยาย" class="max-w-full object-contain rounded-xl shadow-2xl" style="max-height:calc(100vh - 105px);max-height:calc(100dvh - 105px);touch-action:pinch-zoom;" />
       <div id="material-image-zoom-caption" class="text-white text-sm text-center"></div>
       <div class="text-white/60 text-xs">คลิกพื้นที่ด้านนอกหรือปุ่ม × เพื่อปิด</div>
     </div>
@@ -1823,6 +1823,11 @@
     }
 
     /* Isometric Thumbnail SVG Icons for Material Cards (Matching image_b2b744.png) */
+    function handleMaterialImageTap(e, src, caption = "") {
+      if (e) { e.preventDefault(); e.stopPropagation(); }
+      openMaterialImageZoom(src, caption);
+    }
+
     function openMaterialImageZoom(src, caption = "") {
       if (!src) return;
       const overlay = document.getElementById('material-image-zoom');
@@ -1850,7 +1855,7 @@
       const fallback = renderMaterialThumbnailSvg(mat?.iconType, mat?.swatchColor);
       if (!url) return fallback;
       const safeUrl = url.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
-      return `<img src="${safeUrl}" alt="${String(mat?.name || "รูปวัสดุ").replace(/"/g, "&quot;").replace(/</g, "&lt;")}" class="${sizeClass} object-contain rounded-xl cursor-zoom-in" loading="lazy" referrerpolicy="no-referrer" onclick="openMaterialImageZoom(this.src, this.alt); event.stopPropagation();" title="กดเพื่อขยายดูรูปวัสดุ" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" /><div style="display:none" class="w-full h-full">${fallback}</div>`;
+      return `<img src="${safeUrl}" alt="${String(mat?.name || "รูปวัสดุ").replace(/"/g, "&quot;").replace(/</g, "&lt;")}" class="${sizeClass} object-contain rounded-xl cursor-zoom-in" loading="lazy" referrerpolicy="no-referrer" onclick="handleMaterialImageTap(event, this.src, this.alt)" title="กดเพื่อขยายดูรูปวัสดุ" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" /><div style="display:none" class="w-full h-full">${fallback}</div>`;
     }
 
     function renderMaterialThumbnailSvg(iconType, swatchColor) {
