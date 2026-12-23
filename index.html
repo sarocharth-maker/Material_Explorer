@@ -38,7 +38,11 @@
     };
   </script>
 
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
   <style>
+    .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(.95) contrast(.9); }
+    #eastern-map-viewport.leaflet-container { background: #08090b; font-family: inherit; }
     * {
       -webkit-tap-highlight-color: transparent;
       box-sizing: border-box;
@@ -223,111 +227,6 @@
     <section id="view-map" class="flex-1 relative flex flex-col min-h-[calc(100vh-124px)] overflow-hidden">
       <!-- Interactive Pan & Zoom Vector Map Viewport -->
       <div id="eastern-map-viewport" class="absolute inset-0 z-0 bg-[#08090b] overflow-hidden select-none">
-        <div
-          id="map-world-stage"
-          class="absolute left-0 top-0 origin-top-left will-change-transform"
-          style="width: 1500px; height: 1020px;"
-        >
-          <!-- Eastern Thailand Architectural Topographic & Highway Vector Map -->
-          <svg class="w-full h-full pointer-events-none" viewBox="0 0 1500 1020">
-            <defs>
-              <radialGradient id="eecAmberGlow" cx="46%" cy="46%" r="50%">
-                <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.16" />
-                <stop offset="100%" stop-color="#08090b" stop-opacity="0" />
-              </radialGradient>
-              <pattern id="gridMinor" width="50" height="50" patternUnits="userSpaceOnUse">
-                <path d="M 50 0 L 0 0 0 50" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1" />
-              </pattern>
-              <pattern id="gridMajor" width="250" height="250" patternUnits="userSpaceOnUse">
-                <path d="M 250 0 L 0 0 0 250" fill="none" stroke="rgba(245,158,11,0.08)" stroke-width="1" />
-              </pattern>
-            </defs>
-
-            <rect width="1500" height="1020" fill="#08090b" />
-            <rect width="1500" height="1020" fill="url(#gridMinor)" />
-            <rect width="1500" height="1020" fill="url(#gridMajor)" />
-            <circle cx="670" cy="460" r="500" fill="url(#eecAmberGlow)" />
-
-            <!-- Radar Range Rings -->
-            <circle cx="670" cy="460" r="200" fill="none" stroke="rgba(245,158,11,0.16)" stroke-dasharray="6 6" />
-            <circle cx="670" cy="460" r="360" fill="none" stroke="rgba(245,158,11,0.11)" />
-            <circle cx="670" cy="460" r="520" fill="none" stroke="rgba(245,158,11,0.07)" stroke-dasharray="10 8" />
-
-            <!-- Eastern Seaboard Landmass (Chachoengsao -> Chonburi -> Rayong -> Chanthaburi -> Trat) -->
-            <path
-              d="M 330,0 L 1500,0 L 1500,960 L 1365,895 L 1280,825 L 1160,765 L 1030,685 L 910,645 L 790,625 L 675,615 L 575,595 L 500,550 L 480,470 L 465,385 L 435,300 L 390,215 L 340,145 L 315,75 Z"
-              fill="#14161a"
-              stroke="#f59e0b"
-              stroke-opacity="0.58"
-              stroke-width="2.5"
-            />
-
-            <!-- Topographic Terrain Contour Lines -->
-            <path
-              d="M 550,120 Q 760,95 980,150 T 1340,340 T 1240,680 Q 980,580 740,545 T 540,360 Z"
-              fill="none"
-              stroke="rgba(245,158,11,0.1)"
-              stroke-width="1.2"
-            />
-            <path
-              d="M 650,190 Q 820,175 990,220 T 1220,400 T 1120,610 Q 920,520 750,485 T 620,350 Z"
-              fill="none"
-              stroke="rgba(245,158,11,0.08)"
-              stroke-width="1"
-              stroke-dasharray="4 4"
-            />
-
-            <!-- Offshore Islands (Koh Si Chang, Koh Lan, Koh Samet, Koh Chang) -->
-            <ellipse cx="425" cy="360" rx="10" ry="18" fill="#191c22" stroke="#f59e0b" stroke-opacity="0.4" />
-            <ellipse cx="445" cy="485" rx="9" ry="15" fill="#191c22" stroke="#f59e0b" stroke-opacity="0.4" />
-            <ellipse cx="835" cy="665" rx="8" ry="20" transform="rotate(18 835 665)" fill="#191c22" stroke="#f59e0b" stroke-opacity="0.45" />
-            <ellipse cx="1235" cy="875" rx="22" ry="42" transform="rotate(-28 1235 875)" fill="#191c22" stroke="#f59e0b" stroke-opacity="0.45" />
-
-            <!-- Provincial Borders -->
-            <path d="M 415,245 Q 580,225 780,180" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="1.5" stroke-dasharray="4 4" />
-            <path d="M 495,515 Q 650,465 850,450" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="1.5" stroke-dasharray="4 4" />
-            <path d="M 885,642 Q 925,495 985,340" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="1.5" stroke-dasharray="4 4" />
-            <path d="M 1165,768 Q 1200,620 1255,480" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="1.5" stroke-dasharray="4 4" />
-
-            <!-- Major Highway Corridors -->
-            <!-- Motorway 7 -->
-            <path d="M 365,115 Q 485,225 535,345 T 555,515 T 695,600" fill="none" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="3" />
-            <!-- Highway 331 -->
-            <path d="M 520,165 L 605,365 L 590,575" fill="none" stroke="#f59e0b" stroke-opacity="0.45" stroke-width="2.2" stroke-dasharray="8 5" />
-            <!-- Route 36 -->
-            <path d="M 540,475 Q 675,540 770,585" fill="none" stroke="#10b981" stroke-opacity="0.5" stroke-width="2.4" />
-            <!-- Sukhumvit Road (Route 3) -->
-            <path d="M 355,140 Q 465,305 510,520 T 780,610 T 1050,675 T 1310,835" fill="none" stroke="#a78bfa" stroke-opacity="0.4" stroke-width="2" />
-
-            <!-- Sea & Province Typography -->
-            <text x="145" y="530" fill="rgba(148,163,184,0.35)" font-family="JetBrains Mono" font-size="16" letter-spacing="4">GULF OF THAILAND</text>
-            <text x="165" y="554" fill="rgba(148,163,184,0.24)" font-family="Prompt" font-size="13">อ่าวไทย • เขตพัฒนาพิเศษภาคตะวันออก (EEC)</text>
-
-            <text x="555" y="140" fill="rgba(255,255,255,0.24)" font-family="Prompt" font-size="16" font-weight="600">จ.ฉะเชิงเทรา (CHACHOENGSAO)</text>
-            <text x="615" y="305" fill="rgba(255,255,255,0.34)" font-family="Prompt" font-size="18" font-weight="600">จ.ชลบุรี (CHONBURI)</text>
-            <text x="695" y="495" fill="rgba(255,255,255,0.34)" font-family="Prompt" font-size="18" font-weight="600">จ.ระยอง (RAYONG)</text>
-            <text x="995" y="545" fill="rgba(255,255,255,0.30)" font-family="Prompt" font-size="18" font-weight="600">จ.จันทบุรี (CHANTHABURI)</text>
-            <text x="1255" y="705" fill="rgba(255,255,255,0.24)" font-family="Prompt" font-size="16" font-weight="600">จ.ตราด (TRAT)</text>
-
-            <!-- Highway Shield Badges -->
-            <rect x="445" y="218" width="68" height="20" rx="4" fill="#0b0c0e" stroke="#38bdf8" stroke-width="1" />
-            <text x="479" y="232" text-anchor="middle" fill="#38bdf8" font-family="JetBrains Mono" font-size="10">MWY 7</text>
-
-            <rect x="572" y="325" width="68" height="20" rx="4" fill="#0b0c0e" stroke="#f59e0b" stroke-width="1" />
-            <text x="606" y="339" text-anchor="middle" fill="#fbbf24" font-family="JetBrains Mono" font-size="10">HWY 331</text>
-
-            <rect x="655" y="535" width="68" height="20" rx="4" fill="#0b0c0e" stroke="#10b981" stroke-width="1" />
-            <text x="689" y="549" text-anchor="middle" fill="#34d399" font-family="JetBrains Mono" font-size="10">RTE 36</text>
-
-            <rect x="920" y="635" width="68" height="20" rx="4" fill="#0b0c0e" stroke="#a78bfa" stroke-width="1" />
-            <text x="954" y="649" text-anchor="middle" fill="#c4b5fd" font-family="JetBrains Mono" font-size="10">RTE 3</text>
-          </svg>
-
-          <!-- Interactive Project Pins -->
-          <div id="map-pins-layer" class="absolute inset-0">
-            <!-- Populated by JS -->
-          </div>
-        </div>
       </div>
 
       <!-- Top Floating Quick-Select Project Chips & Coordinates HUD -->
@@ -335,7 +234,7 @@
         <div class="max-w-7xl mx-auto flex flex-col gap-2">
           <div class="flex items-center justify-between gap-2 pointer-events-auto">
             <span class="px-2.5 py-1 rounded-lg bg-[#0b0c0e]/90 border border-amberhud-500/30 text-amberhud-400 font-mono text-[10px] sm:text-xs truncate">
-              EASTERN SECTOR • ลากหรือถ่างนิ้วเพื่อสำรวจแผนที่
+              ลากหรือถ่างนิ้วเพื่อสำรวจแผนที่
             </span>
             <span id="map-live-coords" class="px-2.5 py-1 rounded-lg bg-[#0b0c0e]/90 border border-[#262930] text-gray-300 font-mono text-[10px] sm:text-xs tabular-nums flex-shrink-0">
               ZOOM 100%
@@ -647,6 +546,12 @@
       return data;
     }
 
+    // คืนค่าพิกัดเมื่ออยู่ในประเทศไทย ถ้าว่างหรือผิดคืน null
+    function readLatLng(p) {
+      const lat = Number(p.latitude), lng = Number(p.longitude);
+      return lat >= 5.5 && lat <= 20.5 && lng >= 97.3 && lng <= 105.7 ? [lat, lng] : null;
+    }
+
     async function loadLiveData() {
       const result = await fetchSheetData('getAllData');
       if (!result || typeof result !== 'object') throw new Error('API response must be a JSON object');
@@ -661,11 +566,11 @@
       PROJECTS_DATA = projects.map(p => {
         const projectHotspots = hotspots.filter(h => String(h.project_id) === String(p.project_id));
         const projectModels = models.filter(m => String(m.project_id) === String(p.project_id));
+        const latlng = readLatLng(p);
         return {
           id: String(p.project_id), code: String(p.project_id), name: String(p.project_name || p.project_id),
           thaiName: String(p.project_name || ''), province: '', zone: String(p.description || ''),
-          totalUnits: '', worldX: Number(projectHotspots[0]?.world_x || 500),
-          worldY: Number(projectHotspots[0]?.world_y || 400), status: '',
+          totalUnits: '', latlng, status: '',
           description: String(p.description || ''), models: projectModels.map(m => String(m.model_id))
         };
       });
@@ -717,7 +622,8 @@
           dimensions: String(m.specification || ''), price: Number(m.price || 0),
           unit: String(m.unit || 'หน่วย'), tag: String(m.description || ''),
           iconType: inferMaterialIconType(String(m.material_name || key), String(m.category_id || ''), String(m.description || '')), swatchColor: '#cbd5e1', specs: [String(m.description || '')],
-          image_url: String(m.image_url || ''), category_id: category
+          image_url: String(m.image_url || ''), category_id: category,
+          accessories: parseAccessoryIds(m.accessory_ids)
         }];
       });
 
@@ -747,7 +653,8 @@
       selectedModelId: null,
       activeCategory: null,
       activeHotspotId: null,
-      selectedMaterials: {}, // { [projectId]: { [modelId]: { [hotspotId]: { material, qty } } } }
+      selectedMaterials: {}, // { [projectId]: { [modelId]: { [hotspotId]: { material, qty, addons } } } }
+      addonPicks: {},
       mapCardCollapsed: false,
       camera: {
         x: 0,
@@ -766,7 +673,7 @@
     };
 
     function getProject() {
-      return PROJECTS_DATA.find(p => p.id === state.selectedProjectId) || PROJECTS_DATA[0] || { id: null, code: '', name: 'ยังไม่มีข้อมูลโครงการ', thaiName: '', province: '', zone: '', description: '', models: [], worldX: 500, worldY: 400 };
+      return PROJECTS_DATA.find(p => p.id === state.selectedProjectId) || PROJECTS_DATA[0] || { id: null, code: '', name: 'ยังไม่มีข้อมูลโครงการ', thaiName: '', province: '', zone: '', description: '', models: [], latlng: null };
     }
 
     function getModel() {
@@ -899,171 +806,55 @@
     /* =========================================================================
        4. STEP 01: INTERACTIVE SIMULATED PAN & ZOOM MAP (MOUSE + TOUCH + PINCH)
        ========================================================================= */
+    let leafletMap = null;
+    let projectMarkers = null;
+
     function initMapPanZoom() {
-      const viewport = document.getElementById('eastern-map-viewport');
-      if (!viewport) return;
-
-      viewport.addEventListener('mousedown', e => {
-        if (e.button !== 0) return;
-        if (state.camera.animFrame) cancelAnimationFrame(state.camera.animFrame);
-        state.camera.isDragging = true;
-        state.camera.movedDistance = 0;
-        state.camera.dragStartX = e.clientX - state.camera.x;
-        state.camera.dragStartY = e.clientY - state.camera.y;
-        viewport.classList.add('is-dragging');
-      });
-
-      window.addEventListener('mousemove', e => {
-        if (!state.camera.isDragging) return;
-        const nx = e.clientX - state.camera.dragStartX;
-        const ny = e.clientY - state.camera.dragStartY;
-        state.camera.movedDistance += Math.hypot(nx - state.camera.x, ny - state.camera.y);
-        state.camera.x = nx;
-        state.camera.y = ny;
-        applyMapTransform();
-      });
-
-      window.addEventListener('mouseup', () => {
-        if (!state.camera.isDragging) return;
-        state.camera.isDragging = false;
-        viewport.classList.remove('is-dragging');
-      });
-
-      viewport.addEventListener('touchstart', e => {
-        if (state.camera.animFrame) cancelAnimationFrame(state.camera.animFrame);
-        if (e.touches.length === 1) {
-          const t = e.touches[0];
-          state.camera.isDragging = true;
-          state.camera.movedDistance = 0;
-          state.camera.dragStartX = t.clientX - state.camera.x;
-          state.camera.dragStartY = t.clientY - state.camera.y;
-        } else if (e.touches.length === 2) {
-          state.camera.isDragging = false;
-          const t1 = e.touches[0];
-          const t2 = e.touches[1];
-          state.camera.pinchStartDist = Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
-          state.camera.pinchStartScale = state.camera.scale;
-        }
-      }, { passive: true });
-
-      viewport.addEventListener('touchmove', e => {
-        if (e.touches.length === 1 && state.camera.isDragging) {
-          const t = e.touches[0];
-          const nx = t.clientX - state.camera.dragStartX;
-          const ny = t.clientY - state.camera.dragStartY;
-          state.camera.movedDistance += Math.hypot(nx - state.camera.x, ny - state.camera.y);
-          state.camera.x = nx;
-          state.camera.y = ny;
-          applyMapTransform();
-        } else if (e.touches.length === 2 && state.camera.pinchStartDist > 0) {
-          const t1 = e.touches[0];
-          const t2 = e.touches[1];
-          const curDist = Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
-          const midX = (t1.clientX + t2.clientX) / 2;
-          const midY = (t1.clientY + t2.clientY) / 2;
-          const targetScale = state.camera.pinchStartScale * (curDist / state.camera.pinchStartDist);
-          zoomMap(targetScale - state.camera.scale, midX, midY);
-        }
-      }, { passive: true });
-
-      viewport.addEventListener('touchend', () => {
-        state.camera.isDragging = false;
-        state.camera.pinchStartDist = 0;
-      });
-
-      viewport.addEventListener('wheel', e => {
-        e.preventDefault();
-        zoomMap(e.deltaY < 0 ? 0.14 : -0.14, e.clientX, e.clientY);
-      }, { passive: false });
+      if (!window.L) { showToast('โหลดแผนที่ไม่ได้ ตรวจสอบอินเทอร์เน็ต'); return; }
+      leafletMap = L.map('eastern-map-viewport', { zoomControl: false, zoomSnap: 0.25 }).setView([13.2, 101.1], 9);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19, attribution: '&copy; OpenStreetMap contributors'
+      }).addTo(leafletMap);
+      projectMarkers = L.layerGroup().addTo(leafletMap);
+      leafletMap.on('zoomend', updateZoomReadout);
     }
 
-    function applyMapTransform() {
-      const stage = document.getElementById('map-world-stage');
-      const viewport = document.getElementById('eastern-map-viewport');
-      if (!stage || !viewport) return;
-      const rect = viewport.getBoundingClientRect();
-      const worldW = 1500 * state.camera.scale;
-      const worldH = 1020 * state.camera.scale;
-
-      const minX = Math.min(rect.width - worldW - 80, -80);
-      const maxX = Math.max(80, rect.width - worldW + 80);
-      const minY = Math.min(rect.height - worldH - 120, -80);
-      const maxY = Math.max(80, rect.height - worldH + 80);
-
-      state.camera.x = Math.max(minX, Math.min(maxX, state.camera.x));
-      state.camera.y = Math.max(minY, Math.min(maxY, state.camera.y));
-
-      stage.style.transform = `translate3d(${state.camera.x}px, ${state.camera.y}px, 0) scale(${state.camera.scale})`;
-
+    function updateZoomReadout() {
       const readout = document.getElementById('map-live-coords');
-      if (readout) readout.textContent = `ZOOM ${Math.round(state.camera.scale * 100)}%`;
-
-      const invScale = 1 / Math.sqrt(state.camera.scale);
-      document.querySelectorAll('.map-pin-scale').forEach(el => {
-        el.style.transform = `scale(${invScale})`;
-      });
+      if (readout) readout.textContent = `ZOOM ${leafletMap.getZoom()}`;
     }
 
-    function zoomMap(delta, clientX, clientY) {
-      const viewport = document.getElementById('eastern-map-viewport');
-      if (!viewport) return;
-      const rect = viewport.getBoundingClientRect();
-      const px = clientX !== undefined ? clientX - rect.left : rect.width / 2;
-      const py = clientY !== undefined ? clientY - rect.top : rect.height * 0.4;
+    function zoomMap(delta) {
+      if (leafletMap) leafletMap.setZoom(leafletMap.getZoom() + (delta > 0 ? 1 : -1));
+    }
 
-      const oldScale = state.camera.scale;
-      const newScale = Math.max(state.camera.minScale, Math.min(state.camera.maxScale, oldScale + delta));
-      if (newScale === oldScale) return;
-
-      const wx = (px - state.camera.x) / oldScale;
-      const wy = (py - state.camera.y) / oldScale;
-
-      state.camera.scale = newScale;
-      state.camera.x = px - wx * newScale;
-      state.camera.y = py - wy * newScale;
-      applyMapTransform();
+    // ซูมให้เห็นทุกโครงการ เว้นที่ให้แถบด้านบนและการ์ดด้านล่าง
+    function fitAllProjects() {
+      if (!leafletMap) return;
+      leafletMap.invalidateSize();
+      const points = PROJECTS_DATA.map(p => p.latlng).filter(Boolean);
+      if (!points.length) return;
+      const size = leafletMap.getSize();
+      leafletMap.fitBounds(points, {
+        paddingTopLeft: [60, Math.min(130, size.y * 0.2)],
+        paddingBottomRight: [60, Math.min(260, size.y * 0.35)],
+        maxZoom: 13, animate: false
+      });
+      updateZoomReadout();
     }
 
     function focusProjectOnMap(projectId, animate = true) {
-      const prj = PROJECTS_DATA.find(p => p.id === projectId) || PROJECTS_DATA[0];
-      const viewport = document.getElementById('eastern-map-viewport');
-      if (!viewport) return;
-      const rect = viewport.getBoundingClientRect();
-      if (!rect.width) return;
-
-      const targetScale = window.innerWidth < 640 ? 0.9 : 1.08;
-      const targetX = rect.width * 0.5 - prj.worldX * targetScale;
-      const targetY = rect.height * 0.36 - prj.worldY * targetScale;
-
-      if (!animate) {
-        state.camera.scale = targetScale;
-        state.camera.x = targetX;
-        state.camera.y = targetY;
-        applyMapTransform();
-        return;
-      }
-
-      if (state.camera.animFrame) cancelAnimationFrame(state.camera.animFrame);
-      const sx = state.camera.x;
-      const sy = state.camera.y;
-      const ss = state.camera.scale;
-      const start = performance.now();
-      const duration = 420;
-
-      function tick(now) {
-        const t = Math.min(1, (now - start) / duration);
-        const ease = 1 - Math.pow(1 - t, 3);
-        state.camera.x = sx + (targetX - sx) * ease;
-        state.camera.y = sy + (targetY - sy) * ease;
-        state.camera.scale = ss + (targetScale - ss) * ease;
-        applyMapTransform();
-        if (t < 1) state.camera.animFrame = requestAnimationFrame(tick);
-      }
-      state.camera.animFrame = requestAnimationFrame(tick);
+      if (!leafletMap) return;
+      if (!animate) return fitAllProjects();
+      const prj = PROJECTS_DATA.find(p => p.id === projectId);
+      if (!prj) return;
+      if (!prj.latlng) return showToast('โครงการนี้ยังไม่มีพิกัดที่ถูกต้องในชีท');
+      leafletMap.invalidateSize();
+      leafletMap.flyTo(prj.latlng, 14, { duration: 0.6 });
     }
 
     function resetMapCamera() {
-      focusProjectOnMap(state.selectedProjectId, true);
+      fitAllProjects();
     }
 
     function renderMapView() {
@@ -1080,19 +871,19 @@
             }"
           >
             <span class="font-mono text-[10px] opacity-80">${prj.code}</span>
-            <span>${prj.name}</span>
+            <span>${prj.latlng ? '' : '⚠️ ตรวจพิกัด: '}${prj.name}</span>
           </button>
         `;
       }).join('') : '<span class="text-sm text-gray-400 px-2">ยังไม่มีข้อมูลโครงการใน Google Sheets</span>';
 
-      const pinsLayer = document.getElementById('map-pins-layer');
-      pinsLayer.innerHTML = PROJECTS_DATA.map(prj => {
+      if (projectMarkers) projectMarkers.clearLayers();
+      PROJECTS_DATA.filter(prj => prj.latlng && projectMarkers).forEach(prj => {
         const active = prj.id === state.selectedProjectId;
-        return `
-          <div style="left: ${prj.worldX}px; top: ${prj.worldY}px;" class="absolute -translate-x-1/2 -translate-y-1/2 ${active ? 'z-20' : 'z-10'}">
+        const html = `
+          <div style="position:absolute; left:0; top:-20px; transform:translateX(-50%);">
             <button
-              onclick="if (state.camera.movedDistance < 8) selectProject('${prj.id}')"
-              class="map-pin-scale flex flex-col items-center group focus:outline-none"
+              onclick="selectProject('${prj.id}')"
+              class="flex flex-col items-center group focus:outline-none"
             >
               <span class="relative w-10 h-10 rounded-full flex items-center justify-center text-sm border-2 transition-transform ${
                 active
@@ -1111,7 +902,11 @@
             </button>
           </div>
         `;
-      }).join('');
+        L.marker(prj.latlng, {
+          icon: L.divIcon({ html, className: '', iconSize: [0, 0] }),
+          keyboard: false, zIndexOffset: active ? 1000 : 0
+        }).addTo(projectMarkers);
+      });
 
       renderMapBottomCard();
     }
@@ -1221,7 +1016,7 @@
       grid.innerHTML = prj.models.map(code => {
         const mdl = HOUSE_MODELS_DATA[code];
         const selections = (state.selectedMaterials[prj.id] && state.selectedMaterials[prj.id][code]) || {};
-        const count = Object.keys(selections).length;
+        const count = countBoqLines(selections);
 
         return `
           <div
@@ -1998,6 +1793,8 @@
               <span class="text-xs text-gray-400">/ ${mat.unit}</span>
             </div>
 
+            ${renderAccessoryOptions(spot.id, mat, isSelected)}
+
             <!-- Two Action Buttons Row (Exact Match to Reference Screenshot) -->
             <div class="mt-3.5 grid grid-cols-2 gap-2.5">
               <button
@@ -2023,6 +1820,86 @@
       }).join('');
     }
 
+    /* =========================================================================
+       วัสดุที่ใช้ร่วมกัน (เลือกหรือไม่เลือกก็ได้)
+       ชีท Materials คอลัมน์ accessory_ids เช่น  M101, M102:2
+       (ตัวเลขหลัง : คือจำนวนที่ใช้ต่อวัสดุหลัก 1 หน่วย ไม่ใส่ = 1)
+       ========================================================================= */
+    function parseAccessoryIds(raw) {
+      return String(raw || '').split(/[,;\n]+/).map(part => {
+        const [id, per] = part.split(':').map(t => t.trim());
+        return { id, per: Number(per) > 0 ? Number(per) : 1 };
+      }).filter(a => a.id);
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+    }
+
+    // สิ่งที่ติ๊กไว้ แยกตามโครงการ / แบบบ้าน / จุดติดตั้ง / วัสดุหลัก
+    function getAddonPicks(spotId, materialId) {
+      const key = [state.selectedProjectId, state.selectedModelId, spotId, materialId].join('|');
+      return (state.addonPicks[key] = state.addonPicks[key] || {});
+    }
+
+    function getAccessories(mat) {
+      return (mat.accessories || [])
+        .map(a => ({ per: a.per, material: findMaterialById(a.id) }))
+        .filter(a => a.material && a.material.id !== mat.id);
+    }
+
+    function getChosenAccessories(entry) {
+      return getAccessories(entry.material)
+        .filter(a => entry.addons && entry.addons[a.material.id])
+        .map(a => ({ material: a.material, qty: Math.round(a.per * entry.qty * 100) / 100 }));
+    }
+
+    function countBoqLines(selections) {
+      return Object.values(selections).reduce((n, e) => n + 1 + getChosenAccessories(e).length, 0);
+    }
+
+    function clearAddons(entry) {
+      Object.keys((entry && entry.addons) || {}).forEach(id => delete entry.addons[id]);
+    }
+
+    function toggleAccessory(input) {
+      const { spot, main, acc } = input.dataset;
+      const picks = getAddonPicks(spot, main);
+      if (input.checked) picks[acc] = true; else delete picks[acc];
+      updateHeaderBoqBadges();
+      renderMaterialCardsStack();
+    }
+
+    function removeAccessory(button) {
+      const entry = getModelSelections()[button.dataset.spot];
+      if (entry) delete entry.addons[button.dataset.acc];
+      renderBoqDrawer();
+      updateHeaderBoqBadges();
+      if (state.currentView === 'category') renderCategoryView();
+    }
+
+    function renderAccessoryOptions(spotId, mat, isSelected) {
+      const list = getAccessories(mat);
+      if (!list.length) return '';
+      const picks = getAddonPicks(spotId, mat.id);
+      const chosen = list.filter(a => picks[a.material.id]).length;
+      return `
+        <fieldset class="mt-3.5 rounded-xl bg-[#0d0e11] border border-[#262930] px-3 pb-2">
+          <legend class="px-1 text-xs font-semibold text-gray-200">วัสดุที่ใช้ร่วมกัน (เลือกหรือไม่ก็ได้)</legend>
+          ${list.map(({ material: a, per }) => `
+            <label class="flex items-center gap-2.5 py-2 cursor-pointer">
+              <input type="checkbox" class="w-4 h-4 flex-shrink-0 accent-emerald-500" onchange="toggleAccessory(this)"
+                data-spot="${escapeHtml(spotId)}" data-main="${escapeHtml(mat.id)}" data-acc="${escapeHtml(a.id)}" ${picks[a.id] ? 'checked' : ''} />
+              <span class="min-w-0 flex-1">
+                <span class="block text-xs sm:text-sm text-white">${escapeHtml(a.name)}</span>
+                <span class="block text-[11px] text-gray-400">${escapeHtml(a.brand)} ${escapeHtml(a.model)} (ใช้ ${per} ${escapeHtml(a.unit)})</span>
+              </span>
+              <span class="text-xs font-mono text-amberhud-400 tabular-nums flex-shrink-0">+฿${(a.price * per).toLocaleString()}</span>
+            </label>`).join('')}
+          ${chosen && !isSelected ? '<p class="text-[11px] text-amberhud-400 pb-1">กด "เลือกใช้วัสดุนี้" เพื่อเพิ่มรายการที่ติ๊กลง BOQ</p>' : ''}
+        </fieldset>`;
+    }
+
     function selectMaterialForBoq(hotspotId, materialId, customQty) {
       const cat = getCategory();
       const spot = cat.hotspots.find(h => h.id === hotspotId) || getHotspot();
@@ -2032,7 +1909,7 @@
 
       const selections = getModelSelections();
       const qty = customQty || (selections[hotspotId] && selections[hotspotId].qty) || spot.defaultQty;
-      selections[hotspotId] = { material: mat, qty };
+      selections[hotspotId] = { material: mat, qty, addons: getAddonPicks(hotspotId, materialId) };
 
       renderCategoryView();
       updateHeaderBoqBadges();
@@ -2149,7 +2026,7 @@
        ========================================================================= */
     function updateHeaderBoqBadges() {
       const selections = getModelSelections();
-      const count = Object.keys(selections).length;
+      const count = countBoqLines(selections);
       const text = `${count} รายการ`;
       document.getElementById('boq-badge-desktop').textContent = text;
       document.getElementById('boq-badge-mobile').textContent = text;
@@ -2208,6 +2085,20 @@
         const lineTotal = m.price * entry.qty;
         grandTotal += lineTotal;
         const spotLabel = findHotspotLabelById(spotId);
+        const accessoryRows = getChosenAccessories(entry).map(({ material: a, qty }) => {
+          grandTotal += a.price * qty;
+          return `
+            <div class="mt-2.5 pl-3 border-l-2 border-emerald-500/60 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-xs sm:text-sm text-white">${escapeHtml(a.name)}</div>
+                <div class="text-[11px] text-gray-400">${escapeHtml(a.code)}: ${qty} ${escapeHtml(a.unit)} × ฿${a.price.toLocaleString()}</div>
+              </div>
+              <div class="flex items-center gap-2 flex-shrink-0">
+                <span class="text-sm font-bold font-mono text-amberhud-400 tabular-nums">฿${(a.price * qty).toLocaleString()}</span>
+                <button onclick="removeAccessory(this)" data-spot="${escapeHtml(spotId)}" data-acc="${escapeHtml(a.id)}" class="px-2 py-1 rounded-lg bg-obsidian-800 border border-[#262930] text-gray-300 text-xs">ลบ</button>
+              </div>
+            </div>`;
+        }).join('');
 
         return `
           <div class="rounded-2xl bg-obsidian-900 border border-[#262930] p-4">
@@ -2249,6 +2140,7 @@
                 ฿${lineTotal.toLocaleString()}
               </span>
             </div>
+            ${accessoryRows}
           </div>
         `;
       }).join('');
@@ -2294,6 +2186,7 @@
 
     function removeBoqEntry(spotId) {
       const selections = getModelSelections();
+      clearAddons(selections[spotId]);
       delete selections[spotId];
       renderBoqDrawer();
       updateHeaderBoqBadges();
@@ -2302,6 +2195,7 @@
     }
 
     function clearAllBoqEntries() {
+      Object.values(getModelSelections()).forEach(clearAddons);
       state.selectedMaterials[state.selectedProjectId][state.selectedModelId] = {};
       renderBoqDrawer();
       updateHeaderBoqBadges();
@@ -2335,6 +2229,13 @@
           m.price,
           lineSum
         ].join('\t'));
+        getChosenAccessories(entry).forEach(({ material: a, qty }) => {
+          total += a.price * qty;
+          lines.push([
+            `${findHotspotLabelById(spotId)} (ใช้ร่วม)`,
+            a.code, a.brand, a.name, a.model, qty, a.unit, a.price, a.price * qty
+          ].join('\t'));
+        });
       });
       lines.push(`รวมประมาณการราคาวัสดุ\t\t\t\t\t\t\t\t${total}`);
 
@@ -2371,11 +2272,6 @@
       }
     });
 
-    window.addEventListener('resize', () => {
-      if (state.currentView === 'map') {
-        applyMapTransform();
-      }
-    });
   </script>
 </body>
 </html>
