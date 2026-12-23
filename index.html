@@ -767,7 +767,7 @@
         },
         {
           num: '03',
-          label: cat.name,
+          label: state.currentView === 'category' ? cat.name : 'หมวดงาน',
           active: state.currentView === 'category',
           onClick: "navigateTo('category')"
         }
